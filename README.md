@@ -1,10 +1,9 @@
 # AI 项目规范
 
-版本：0.1.3。用于约束 Codex、Claude Code 和其他 AI 的项目开发行为。
+版本：0.1.4。用于约束 Codex、Claude Code 和其他 AI 的项目开发行为。
 官方规范仓库：[extendmachine/AI_rules](https://github.com/extendmachine/AI_rules)，Git 地址：`https://github.com/extendmachine/AI_rules.git`。
 
 整个目录就是项目底座，无需分发脚本或另建 templates。公共规范位于 rules，AI 从 AGENTS.md/CLAUDE.md 进入 rules/README.md。
-旧 Clawtask 打包与页脚标识方案已移除，不再使用。
 
 ## 给后续 AI 的执行步骤
 
@@ -35,8 +34,7 @@
 - 版本同步工具：scripts/sync-docs-version.mjs，仅供本模板静态 HTML；目标已有构建系统时适配其版本注入方式，不强制使用该工具。
 - .gitignore：保留目标专用项，并补齐凭据、日志、环境、测试工作区和更新缓存忽略。
 
-不分发 .git、真实密钥/日志、运行环境、依赖缓存、.worktrees、.cache、.rules-sync.json、旧 rules.zip 和其他生成产物。
-不从旧归档恢复已退役规则；以当前受控目录和来源清单为准。
+不分发 .git、真实密钥/日志、运行环境、依赖缓存、.worktrees、.cache、.rules-sync.json 或历史生成归档等产物。
 
 ## 当前工作约定
 
@@ -45,6 +43,7 @@
 - `release`：人工确认候选后同步，并用 `v0.1.0` 等不可变标签追踪。
 - 不自动创建 feature、fix、service 或协调分支；旧分支也不擅自删除。
 - AI 自主判断接口与实现问题，保留确有必要的业务澄清、发布确认与危险操作批准。
+- 打包不预设平台、工具或产物格式；由 AI 按任务要求和项目已有构建链选择，见规则 10。
 - 客户资料不按凭据保密目录管理，密钥等控制信息继续按规则 05 严格本地保存。
 - docs 给人看，服务 Markdown 给 AI 执行；目标、进度和活动任务按需读取。
 
@@ -58,4 +57,3 @@
 
 本项目版本来自根 VERSION；运行 `node scripts/sync-docs-version.mjs` 自动同步 docs 页脚，`--check` 只检查。
 可直接打开 [项目说明](docs/index.html)，无需开发服务器。业务项目应把版本注入接入自己的构建流程。
-首次上传只发布仓库 main，不代表已创建 release 或已获正式版本发布确认。
