@@ -97,6 +97,20 @@ test('active workflow excludes obsolete branch and reading requirements', () => 
   assert.ok(read('rules/05-local-secrets-security.md').includes('只有登录凭据、密钥、token、密码等访问控制信息属于敏感内容'));
 });
 
+test('test-only materials stay off the delivery branch even when used as evidence', () => {
+  const validation = read('rules/09-human-validation-and-scope.md');
+  assert.match(validation, /脚本.*夹具.*假数据.*只能在 `test_main` 工作区创建/);
+  assert.match(validation, /包括其忽略目录/);
+  assert.match(validation, /正式运行所必需的脚本或初始化数据不是测试内容/);
+  assert.match(validation, /验证截图、结果文件等产物留在测试工作区/);
+  assert.match(validation, /候选 SHA 和测试提交 SHA/);
+  assert.match(validation, /main 内可以直接运行现有只读检查/);
+  const review = read('rules/02-git-review-before-commit.md');
+  assert.match(review, /待提交差异及待推送提交/);
+  assert.match(review, /不得只追加一次删除提交后照常推送/);
+  assert.match(read('AGENTS.md'), /不以功能验证证据为由提交到 `main`/);
+});
+
 test('sensitive directories and generated archives remain excluded', () => {
   for (const p of ['local-secrets/x.json', 'logs/a.log', 'rules.zip', '.rules-sync.json', '.worktrees/test_main/x', '.cache/x']) {
     assert.equal(spawnSync('git', ['check-ignore', '-q', p], { cwd: root }).status, 0, p);
