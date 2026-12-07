@@ -46,11 +46,11 @@
 <body>
   <main>
     <h1>AI 项目规范</h1>
-    <p>公共规范版本 0.1.4，更新于 2026-12-07。本页供人审阅，AI 的执行依据是 rules 中的公共规范和项目 Markdown 记录。</p>
+    <p>公共规范版本 0.1.5，更新于 2026-12-07。本页供人审阅，AI 的执行依据是 rules 中的公共规范和项目 Markdown 记录。</p>
     <section>
       <h2>开发、测试、发布</h2>
       <ul>
-        <li><code>main</code>：正常开发、修复和文档维护，AI 可以自动提交和推送，不混入测试专用代码。</li>
+        <li><code>main</code>：正常开发、修复和文档维护。测试脚本和数据留在 <code>test_main</code>，不作为功能实现证据提交；主分支只记录验证结论和提交引用。</li>
         <li><code>test_main</code>：固定 main 提交后进行隔离测试；测试接口、脚本与虚构数据只在此分支。</li>
         <li><code>release</code>：人工确认具体版本与提交后发布，使用 <code>v0.1.0</code> 等不可变版本标签。</li>
         <li>默认只允许三个分支，额外分支须人工授权；不自动删除旧分支、强推或覆盖他人改动。</li>
@@ -74,7 +74,7 @@
     <section>
       <h2>版本追踪</h2>
       <p>根 <code>VERSION</code> 保存产品版本，<code>CHANGELOG.md</code> 记录变更；main 候选、test_main 测试提交和 release 标签分别追踪。页面底部显示当前实际构建版本，而不是远程仓库最新版本。</p>
-      <p>本规范的静态文档从 VERSION 自动同步底部版本，可直接打开预览。当前 0.1.4 为开发候选，仓库上传不等于 release 发布或生产部署。</p>
+      <p>本规范的静态文档从 VERSION 自动同步底部版本，可直接打开预览。当前 0.1.5 为开发候选，仓库上传不等于 release 发布或生产部署。</p>
     </section>
     <section>
       <h2>分发与更新</h2>
@@ -96,7 +96,7 @@
     </section>
   </main>
   <!-- project-version:start -->
-  <footer style="max-width:1100px;margin:0 auto;padding:16px 20px 32px;color:#555;text-align:center">版本 0.1.4</footer>
+  <footer style="max-width:1100px;margin:0 auto;padding:16px 20px 32px;color:#555;text-align:center">版本 0.1.5</footer>
   <!-- project-version:end -->
 </body>
 </html>

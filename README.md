@@ -1,6 +1,6 @@
 # AI 项目规范
 
-版本：0.1.4。用于约束 Codex、Claude Code 和其他 AI 的项目开发行为。
+版本：0.1.5。用于约束 Codex、Claude Code 和其他 AI 的项目开发行为。
 官方规范仓库：[extendmachine/AI_rules](https://github.com/extendmachine/AI_rules)，Git 地址：`https://github.com/extendmachine/AI_rules.git`。
 
 整个目录就是项目底座，无需分发脚本或另建 templates。公共规范位于 rules，AI 从 AGENTS.md/CLAUDE.md 进入 rules/README.md。
@@ -38,7 +38,7 @@
 
 ## 当前工作约定
 
-- `main`：正常开发与自动提交推送；干净指不混入测试专用内容，不是禁止业务修改。
+- `main`：正常开发与自动提交推送；仅记录验证结论和提交引用，不把测试脚本、数据或产物当作功能实现证据提交。
 - `test_main`：固定 main SHA 后的隔离测试，使用独立端口/数据库/目录，不整体合回 main。
 - `release`：人工确认候选后同步，并用 `v0.1.0` 等不可变标签追踪。
 - 不自动创建 feature、fix、service 或协调分支；旧分支也不擅自删除。
