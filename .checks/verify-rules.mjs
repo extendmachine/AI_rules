@@ -70,8 +70,23 @@ test('Markdown fences and HTML local links are valid', () => {
     assert.ok(html.includes(`版本 ${manifest.version}`), name);
     assert.equal((html.match(/<footer\b/g) || []).length, 1, name);
     assert.ok(html.indexOf('<footer') > html.indexOf('</main>'), name);
-    assert.ok(!html.includes('Deployed with Clawtask'));
   }
+});
+
+test('platform-specific packaging is retired, not an active rule', () => {
+  const files = [
+    'AGENTS.md', 'CLAUDE.md', 'README.md', 'FINAL_GOAL.md', 'rules/project/README.md',
+    ...manifest.managed_files.filter((p) => p.endsWith('.md')),
+    ...readdirSync(join(root, 'docs')).filter((p) => p.endsWith('.html')).map((p) => `docs/${p}`),
+  ];
+  for (const file of files) assert.doesNotMatch(read(file), /clawtask|旧平台打包|部署品牌标识/i, file);
+  assert.ok(!existsSync(join(root, 'rules.zip')));
+  for (const file of ['rules/17-clawtask-project-packaging.md', 'rules/clawtask-package-skill-v2.zip']) {
+    assert.ok(manifest.retired_files.includes(file) && !manifest.managed_files.includes(file));
+  }
+  const deploy = read('rules/10-database-deploy-rollback.md');
+  assert.match(deploy, /自主选择并验证打包方案/);
+  assert.match(deploy, /产出包不等于批准发布/);
 });
 
 test('active workflow excludes obsolete branch and reading requirements', () => {
