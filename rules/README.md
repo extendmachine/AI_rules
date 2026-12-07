@@ -1,7 +1,7 @@
 # AI 项目控制规范与规则索引
 
-规范版本：`0.1.3`
-更新日期：2026-11-10
+规范版本：`0.1.4`
+更新日期：2026-12-07
 规范来源：https://github.com/extendmachine/AI_rules.git
 更新策略：规则 18；来源与受控文件清单见 `rules/source.json`。
 
@@ -36,7 +36,7 @@
 | `07-service-contracts.md` | 服务职责、接口、启动和依赖说明 |
 | `08-dependencies-error-logs.md` | 依赖、错误与日志等级 |
 | `09-human-validation-and-scope.md` | 隔离测试、人工确认与完成标准 |
-| `10-database-deploy-rollback.md` | 数据库、部署和回滚 |
+| `10-database-deploy-rollback.md` | 数据库、打包选型、部署和回滚 |
 | `11-environment-isolation.md` | 项目运行环境、依赖及缓存 |
 | `12-frontend-backend-api-docs.md` | 接口变更及 HTML 审阅文档 |
 | `13-codex-claude-shared-instructions.md` | 跨 AI 规则、记忆与接续 |
@@ -45,8 +45,6 @@
 | `16-project-template-bootstrap.md` | 整包初始化与迁移 |
 | `17-version-tracking.md` | 版本号、发布来源、可视化页脚版本 |
 | `18-rules-update.md` | 记录 GitHub 来源及定期检查公共规则更新 |
-
-Clawtask 专用打包、Demo 读取、附件和部署标识规则已停用，不再作为任务路由。
 
 项目专用规则的独立索引为 `rules/project/README.md`。该目录属于目标项目，不属于公共更新清单；其保留、初始化与旧条款归位按规则 06、16、18 执行。
 
@@ -69,4 +67,3 @@ Clawtask 专用打包、Demo 读取、附件和部署标识规则已停用，不
 
 核对任务结果、文件范围、活动认领、相关规则的变化和实际验证状态即可，不强制再次全文读取。
 分别报告实现、测试、提交推送、人工确认和 release 状态；未完成的阶段不得冒充通过。
-只读审阅无需登记、同步文档或产生 Git 提交。
